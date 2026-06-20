@@ -229,6 +229,16 @@ export class Pet {
   _resolveSprite() {
     if (!this.alive) { this.currentSprite = this.isPuppy ? 'dead_dog' : 'dead'; return; }
 
+   
+    if (this.stage !== 'ADULT') {
+      if (this.isPuppy) {
+        this.currentSprite = 'idle_dog';
+      } else {
+        this.currentSprite = this.stage === 'LARVA_2' ? 'larva_2' : 'larva_1';
+      }
+      return;
+    }
+
     if (this.tempSprite) {
       this.currentSprite = this.isPuppy ? `${this.tempSprite}_dog` : this.tempSprite;
       return;
